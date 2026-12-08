@@ -12,10 +12,37 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int greatest(int a, int b, int c)
+{
+    if(a > b && a > c)
+        return a;
+    else if(b > c)
+        return b;
+    else
+        return c;
+}
+
+int main()
+{
+    int a, b, c, result;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    result = greatest(a, b, c);
+
+    printf("Greatest number = %d", result);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+<img width="772" height="437" alt="image" src="https://github.com/user-attachments/assets/e52389fd-6197-4851-a30c-565c3d92000e" />
+
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,10 +63,43 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    int n, k, i, j;
+    int andMax = 0, orMax = 0, xorMax = 0;
+
+    printf("Enter n and k: ");
+    scanf("%d %d", &n, &k);
+
+    for(i = 1; i <= n; i++)
+    {
+        for(j = i + 1; j <= n; j++)
+        {
+            if((i & j) < k && (i & j) > andMax)
+                andMax = i & j;
+
+            if((i | j) < k && (i | j) > orMax)
+                orMax = i | j;
+
+            if((i ^ j) < k && (i ^ j) > xorMax)
+                xorMax = i ^ j;
+        }
+    }
+
+    printf("AND: %d\n", andMax);
+    printf("OR: %d\n", orMax);
+    printf("XOR: %d\n", xorMax);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+<img width="771" height="487" alt="image" src="https://github.com/user-attachments/assets/4c99f836-7fcf-4a32-98f9-39d44a0f0ab3" />
+
 
 Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -59,10 +119,55 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    int noshel, noque;
+    int shelarr[1000][1000];
+    int nobookarr[1000] = {0};
+    int type, x, y, i;
+
+    printf("Enter number of shelves and queries: ");
+    scanf("%d %d", &noshel, &noque);
+
+    for(i = 0; i < noque; i++)
+    {
+        printf("Enter query type: ");
+        scanf("%d", &type);
+
+        if(type == 1)
+        {
+            printf("Enter shelf number and pages: ");
+            scanf("%d %d", &x, &y);
+
+            shelarr[x][nobookarr[x]] = y;
+            nobookarr[x]++;
+        }
+        else if(type == 2)
+        {
+            printf("Enter shelf number: ");
+            scanf("%d", &x);
+
+            printf("Number of books: %d\n", nobookarr[x]);
+        }
+        else if(type == 3)
+        {
+            printf("Enter shelf number and book number: ");
+            scanf("%d %d", &x, &y);
+
+            printf("Pages in the book: %d\n", shelarr[x][y]);
+        }
+    }
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+<img width="758" height="580" alt="image" src="https://github.com/user-attachments/assets/7386f356-e885-4a97-8cbc-6ee64dc586da" />
+
 
 
 Result:
@@ -86,10 +191,33 @@ Algorithm:
 
 
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    int n, i, a[100], sum = 0;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter the elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    printf("Sum of the integers in the array = %d", sum);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+<img width="756" height="443" alt="image" src="https://github.com/user-attachments/assets/955b39f6-2767-4867-98a8-236d84b3dc14" />
+
 
  
 
@@ -120,11 +248,38 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    char str[200];
+    int i, count = 0, inWord = 0;
+
+    printf("Enter a sentence: ");
+    fgets(str, sizeof(str), stdin);
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] == ' ' || str[i] == '\n' || str[i] == '\t')
+        {
+            inWord = 0;
+        }
+        else if(inWord == 0)
+        {
+            count++;
+            inWord = 1;
+        }
+    }
+
+    printf("Number of words = %d", count);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
-
+<img width="755" height="507" alt="image" src="https://github.com/user-attachments/assets/2896437c-d9f1-4846-8b81-2a5a96616f96" />
 
 
 Result:
