@@ -12,13 +12,35 @@ Algorithm:
 7.	Use the display function to visualize the stack's contents
  
 Program:
+```
+#include <stdio.h>
+#define MAX 100
 
-//type your code here
+int main()
+{
+    int stack[MAX], n, i, top = -1;
 
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter the stack elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &stack[i]);
+        top++;
+    }
+
+    printf("Stack elements are:\n");
+    for(i = top; i >= 0; i--)
+    {
+        printf("%d\n", stack[i]);
+    }
+
+    return 0;
+}
+```
 Output:
-
-//paste your output here
-
+<img width="757" height="672" alt="image" src="https://github.com/user-attachments/assets/1cdfb4fa-e02e-488a-a74f-b4048853979a" />
 
 
 Result:
@@ -35,14 +57,44 @@ Algorithm:
 4.	Call the push function as needed.
  
 Program:
+```
+#include <stdio.h>
+#define MAX 100
 
-//type your code here
+int main()
+{
+    int stack[MAX], n, top = -1, item, i;
 
+    printf("Enter stack size: ");
+    scanf("%d", &n);
+
+    printf("Enter number of elements: ");
+    scanf("%d", &item);
+
+    if(top == n - 1)
+    {
+        printf("Stack Overflow");
+    }
+    else
+    {
+        top++;
+        stack[top] = item;
+        printf("Element pushed successfully\n");
+    }
+
+    printf("Stack elements are:\n");
+
+    for(i = top; i >= 0; i--)
+    {
+        printf("%d\n", stack[i]);
+    }
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
-
-
+<img width="760" height="592" alt="image" src="https://github.com/user-attachments/assets/4018fc20-ab77-4b29-98ff-f5140cc50bed" />
 
 
 Result:
@@ -61,12 +113,38 @@ Algorithm:
 4.	Call the display function and perform other queue operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#define MAX 100
 
-//type your code here
+int main()
+{
+    int queue[MAX], n, i;
+    int front = 0, rear = -1;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter queue elements: ");
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &queue[i]);
+        rear++;
+    }
+
+    printf("Queue elements are:\n");
+    for(i = front; i <= rear; i++)
+    {
+        printf("%d ", queue[i]);
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="768" height="610" alt="image" src="https://github.com/user-attachments/assets/39ca5ae1-12b7-4842-a70d-303cb26866b9" />
 
 
 Result:
@@ -85,12 +163,48 @@ Algorithm:
 4.	Call the enqueue function as needed.
 
 Program:
+```
+#include <stdio.h>
+#define MAX 100
 
-//type your code here
+int main()
+{
+    int queue[MAX], n, i;
+    int front = -1, rear = -1;
 
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        if(rear == MAX - 1)
+        {
+            printf("Queue Overflow");
+            return 0;
+        }
+
+        printf("Enter element: ");
+        scanf("%d", &queue[i]);
+
+        if(front == -1)
+            front = 0;
+
+        rear++;
+    }
+
+    printf("Queue elements are:\n");
+
+    for(i = front; i <= rear; i++)
+    {
+        printf("%d ", queue[i]);
+    }
+
+    return 0;
+}
+```
 Output:
+<img width="763" height="603" alt="image" src="https://github.com/user-attachments/assets/a1f56321-783d-4783-bdd9-3633f912b7aa" />
 
-//paste your output here
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,12 +234,60 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
+```
+#include <stdio.h>
+#define MAX 100
 
-//type your code here
+int queue[MAX], front = 0, rear = -1;
+
+void deleteQueue()
+{
+    if (front > rear)
+    {
+        printf("Queue Underflow\n");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+        front++;
+    }
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter element: ");
+        scanf("%d", &queue[++rear]);
+    }
+
+    printf("Queue elements are: ");
+    for (i = front; i <= rear; i++)
+    {
+        printf("%d ", queue[i]);
+    }
+
+    printf("\n");
+
+    deleteQueue();
+
+    printf("Queue after deletion: ");
+    for (i = front; i <= rear; i++)
+    {
+        printf("%d ", queue[i]);
+    }
+
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
+<img width="765" height="545" alt="image" src="https://github.com/user-attachments/assets/64392363-9f40-4f3c-ae03-7890e118154b" />
 
 
 Result:
